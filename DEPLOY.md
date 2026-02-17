@@ -1,6 +1,8 @@
-# Deploy Polymarket Accounting Web App
+# Deploy Polymarket Accounting Web App (Free)
 
-## Local test
+This project is set up for **Streamlit Community Cloud**.
+
+## Local run
 
 ```bash
 python3 -m pip install --user -r requirements.txt
@@ -9,39 +11,31 @@ streamlit run app.py
 
 Open: `http://localhost:8501`
 
-## Deploy to Render
+## Deploy to Streamlit Community Cloud
 
-## 1. Push this folder to GitHub
+1. Push this repo to GitHub.
+2. Go to https://share.streamlit.io/
+3. Click **New app**.
+4. Select your repo: `joedilloncpa/polymarket-accounting-codex`
+5. Branch: `main`
+6. Main file path: `app.py`
+7. Click **Deploy**.
 
-Required files already included:
+## Required repo files
+
 - `app.py`
 - `build_polymarket_accounting.py`
 - `requirements.txt`
-- `render.yaml`
-- `runtime.txt`
 
-## 2. Create the web service
+## Verify after deploy
 
-1. Go to Render dashboard
-2. `New` -> `Blueprint`
-3. Connect your GitHub repo
-4. Select this repo and branch
-5. Render will detect `render.yaml`
-6. Click `Apply`
-
-Render will build and deploy automatically.
-
-## 3. Verify
-
-After deploy completes:
-1. Open the Render URL
-2. Upload a PTL `.xlsx` file
-3. Choose sheet/cutoff/wallet
-4. Click `Generate workbook`
-5. Download output `.xlsx`
+1. Open your Streamlit app URL.
+2. Upload a PTL `.xlsx` file.
+3. Pick sheet/cutoff/wallet.
+4. Click **Generate workbook**.
+5. Download generated `.xlsx` output.
 
 ## Notes
 
-- Free Render instances may sleep when idle.
-- If upload size becomes an issue, increase instance plan/resources.
-- The app processes files in temporary server storage and does not persist uploads.
+- Streamlit Cloud apps can sleep when idle.
+- Processing is done in temporary server storage; uploads are not persisted by this app.

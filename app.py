@@ -6,6 +6,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from datetime import datetime
 from io import BytesIO
@@ -40,7 +41,7 @@ def get_sheet_options(xlsx_bytes: bytes) -> list[str]:
 def run_builder(input_path: str, output_path: str, wallet: str, cutoff: str, sheet_name: str) -> tuple[int, str]:
     script_path = os.path.join(os.path.dirname(__file__), "build_polymarket_accounting.py")
     cmd = [
-        "python3",
+        sys.executable,
         script_path,
         input_path,
         "-o",
